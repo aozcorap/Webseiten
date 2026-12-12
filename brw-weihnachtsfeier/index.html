@@ -601,9 +601,19 @@
       </div>
 
       <div class="filter-bar no-share" role="group" aria-label="Filter nach Zahlungsstatus">
-        <button type="button" class="filter-btn" data-filter="alle" aria-pressed="true">Alle</button>
-        <button type="button" class="filter-btn" data-filter="offen" aria-pressed="false">Nur offen</button>
-        <button type="button" class="filter-btn" data-filter="bezahlt" aria-pressed="false">Nur bezahlt</button>
+        <button type="button" class="filter-btn" data-group="status" data-filter="alle" aria-pressed="true">Alle</button>
+        <button type="button" class="filter-btn" data-group="status" data-filter="offen" aria-pressed="false">Nur offen</button>
+        <button type="button" class="filter-btn" data-group="status" data-filter="bezahlt" aria-pressed="false">Nur bezahlt</button>
+      </div>
+      <div class="filter-bar no-share" id="subFilterBar" role="group" aria-label="Bezahlt per" style="display:none;">
+        <button type="button" class="filter-btn" data-group="sub" data-filter="alle" aria-pressed="true">Bezahlt: alle</button>
+        <button type="button" class="filter-btn" data-group="sub" data-filter="PayPal" aria-pressed="false">Mit PayPal bezahlt</button>
+        <button type="button" class="filter-btn" data-group="sub" data-filter="Bar" aria-pressed="false">Bar bezahlt</button>
+      </div>
+      <div class="filter-bar no-share" role="group" aria-label="Filter nach Rückerstattung">
+        <button type="button" class="filter-btn" data-group="refund" data-filter="alle" aria-pressed="true">Rückerstattung: alle</button>
+        <button type="button" class="filter-btn" data-group="refund" data-filter="zurueck" aria-pressed="false">Zurückerstattet</button>
+        <button type="button" class="filter-btn" data-group="refund" data-filter="nicht" aria-pressed="false">Nicht zurückerstattet</button>
       </div>
       <div class="filter-bar">
         <button type="button" class="btn-outline" id="shareModeBtn" aria-pressed="false">Screenshot-Ansicht</button>
@@ -791,7 +801,7 @@
   var SUPABASE_KEY = 'sb_publishable_blzab8RXEVG_dMbv8KW7mg_D6dCXm-K';
   var ANMELDUNGEN = [];
   var PFAND_EURO = 5;
-  var currentFilter = 'alle';
+  var filterState = { status: 'alle', sub: 'alle', refund: 'alle' };
   var lastLoaded = null;
   var pollTimer = null;
   var editingId = null; // solange eine Zeile bearbeitet wird, kein Auto-Refresh
@@ -924,8 +934,12 @@
     var empty = document.getElementById('emptyState');
 
     var visible = ANMELDUNGEN.filter(function(a){
-      if (currentFilter === 'offen') return !a.pfandBezahlt;
-      if (currentFilter === 'bezahlt') return a.pfandBezahlt;
+      if (filterState.status === 'offen' && a.pfandBezahlt) return false;
+      if (filterState.status === 'bezahlt' && !a.pfandBezahlt) return false;
+      if (filterState.status === 'bezahlt' && filterState.sub !== 'alle' && a.pfandArt !== filterState.sub) return false;
+      if (filterState.refund !== 'alle' && !a.pfandBezahlt) return false;
+      if (filterState.refund === 'zurueck' && !a.pfandZurueck) return false;
+      if (filterState.refund === 'nicht' && a.pfandZurueck) return false;
       return true;
     });
 
@@ -981,14 +995,24 @@
   }
 
   // Filter, Screenshot-Ansicht, Export
-  var filterBar = document.querySelector('.filter-bar');
-  filterBar.addEventListener('click', function(e){
+  function setPressed(group, value){
+    Array.prototype.forEach.call(dashboard.querySelectorAll('.filter-btn[data-group="' + group + '"]'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === value ? 'true' : 'false');
+    });
+  }
+  dashboard.addEventListener('click', function(e){
     var btn = e.target.closest('.filter-btn');
     if (!btn) return;
-    currentFilter = btn.getAttribute('data-filter');
-    Array.prototype.forEach.call(filterBar.querySelectorAll('.filter-btn'), function(b){
-      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-    });
+    var group = btn.getAttribute('data-group');
+    var value = btn.getAttribute('data-filter');
+    filterState[group] = value;
+    setPressed(group, value);
+    if (group === 'status') {
+      // Unterfilter nur bei "Nur bezahlt" sichtbar
+      var isPaid = value === 'bezahlt';
+      document.getElementById('subFilterBar').style.display = isPaid ? '' : 'none';
+      if (!isPaid) { filterState.sub = 'alle'; setPressed('sub', 'alle'); }
+    }
     renderTable();
   });
 
