@@ -920,6 +920,15 @@
     });
   }
 
+  function artCell(a){
+    var isPaypal = a.pfandArt === 'PayPal';
+    return '<div class="art-wrap"><label class="art-label" for="art_' + esc(a.id) + '">Bezahlt per</label>'
+      + '<select class="pfand-select art-select" id="art_' + esc(a.id) + '" data-id="' + esc(a.id) + '" data-name="' + esc(a.name) + '">'
+      + '<option value="Bar"' + (isPaypal ? '' : ' selected') + '>Bar</option>'
+      + '<option value="PayPal"' + (isPaypal ? ' selected' : '') + '>PayPal</option>'
+      + '</select></div>';
+  }
+
   function refundCell(a){
     var done = !!a.pfandZurueck;
     return '<button type="button" class="refund-btn" aria-pressed="' + (done ? 'true' : 'false') + '"'
@@ -957,7 +966,7 @@
           + ' aria-label="' + esc(a.name) + ': bezahlt" data-id="' + esc(a.id) + '" data-wunsch="' + esc(a.zahlungswunsch || '') + '">'
           + '<span class="track" aria-hidden="true"></span><span class="lbl">' + esc(label) + '</span></button>'
           + '<span class="pay-badge ' + (a.pfandBezahlt ? 'paid' : 'open') + '">' + esc(label) + '</span>'
-          + (a.pfandBezahlt ? refundCell(a) : '');
+          + (a.pfandBezahlt ? artCell(a) + refundCell(a) : '');
         var btnStyle = ' style="padding:6px 12px;font-size:12px;"';
         var row = '<tr>'
           + '<td class="name">' + esc(a.name) + '</td>'
@@ -1086,6 +1095,31 @@
     }).catch(function(){
       alert('Status konnte nicht geändert werden. Bitte erneut versuchen.');
       select.disabled = false;
+    });
+  });
+
+  // Zahlungsart korrigieren (Bar <-> PayPal) für bereits bezahlte Pfänder
+  document.getElementById('dataBody').addEventListener('change', function(e){
+    var sel = e.target.closest('.art-select');
+    if (!sel) return;
+    var id = sel.getAttribute('data-id');
+    var art = sel.value;
+    sel.disabled = true;
+    fetch(SUPABASE_URL + '/rest/v1/anmeldungen?id=eq.' + encodeURIComponent(id), {
+      method: 'PATCH',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ pfand_art: art })
+    }).then(function(res){
+      if (!res.ok) throw new Error('Fehler beim Speichern');
+      render(false);
+    }).catch(function(){
+      alert('Zahlungsart konnte nicht geändert werden. Bitte erneut versuchen.');
+      render(false);
     });
   });
 
