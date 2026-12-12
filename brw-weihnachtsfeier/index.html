@@ -255,6 +255,9 @@
   .pfand-open{color:var(--accent-hover);font-weight:700;}
   .pfand-cell{display:flex;flex-direction:column;gap:4px;}
   .pfand-select{font-size:11.5px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);}
+  .refund-btn{display:block;margin-top:6px;font:inherit;font-size:11.5px;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;}
+  .refund-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-hover);}
+  .refund-btn:disabled{opacity:.6;cursor:wait;}
 
   /* Bezahlt-Schalter, Filter, Export */
   .pay-switch{
@@ -816,7 +819,8 @@
             notiz: r.notiz,
             pfandBezahlt: r.pfand_art !== 'Offen',
             pfandBetrag: r.pfand_betrag,
-            pfandArt: r.pfand_art
+            pfandArt: r.pfand_art,
+            pfandZurueckAm: r.pfand_zurueck_am || null
           };
         });
         lastLoaded = new Date();
@@ -906,6 +910,15 @@
     });
   }
 
+  function refundCell(a){
+    var done = !!a.pfandZurueckAm;
+    var datum = done ? new Date(a.pfandZurueckAm).toLocaleDateString('de-DE') : '';
+    return '<button type="button" class="refund-btn" aria-pressed="' + (done ? 'true' : 'false') + '"'
+      + ' data-id="' + esc(a.id) + '" data-name="' + esc(a.name) + '">'
+      + (done ? 'Zurückbezahlt am ' + esc(datum) + ' (rückgängig)' : 'Als zurückbezahlt markieren')
+      + '</button>';
+  }
+
   function renderTable(){
     var body = document.getElementById('dataBody');
     var table = document.getElementById('dataTable');
@@ -930,7 +943,8 @@
         var pfandCell = '<button type="button" class="pay-switch" role="switch" aria-checked="' + (a.pfandBezahlt ? 'true' : 'false') + '"'
           + ' aria-label="' + esc(a.name) + ': bezahlt" data-id="' + esc(a.id) + '" data-wunsch="' + esc(a.zahlungswunsch || '') + '">'
           + '<span class="track" aria-hidden="true"></span><span class="lbl">' + esc(label) + '</span></button>'
-          + '<span class="pay-badge ' + (a.pfandBezahlt ? 'paid' : 'open') + '">' + esc(label) + '</span>';
+          + '<span class="pay-badge ' + (a.pfandBezahlt ? 'paid' : 'open') + '">' + esc(label) + '</span>'
+          + (a.pfandBezahlt ? refundCell(a) : '');
         var btnStyle = ' style="padding:6px 12px;font-size:12px;"';
         var row = '<tr>'
           + '<td class="name">' + esc(a.name) + '</td>'
@@ -998,9 +1012,9 @@
 
   document.getElementById('csvBtn').addEventListener('click', function(){
     function cell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
-    var lines = [['Name', 'Personen', 'Status', 'Bezahlt per', 'Zahlungswunsch', 'Angemeldet am', 'Anmerkung', 'Notiz'].map(cell).join(';')];
+    var lines = [['Name', 'Personen', 'Status', 'Bezahlt per', 'Zahlungswunsch', 'Angemeldet am', 'Anmerkung', 'Notiz', 'Zurückbezahlt am'].map(cell).join(';')];
     ANMELDUNGEN.forEach(function(a){
-      lines.push([a.name, a.personen, a.pfandBezahlt ? 'Bezahlt' : 'Offen', a.pfandBezahlt ? a.pfandArt : '', a.zahlungswunsch, a.datum, a.anmerkung, a.notiz].map(cell).join(';'));
+      lines.push([a.name, a.personen, a.pfandBezahlt ? 'Bezahlt' : 'Offen', a.pfandBezahlt ? a.pfandArt : '', a.zahlungswunsch, a.datum, a.anmerkung, a.notiz, a.pfandZurueckAm ? new Date(a.pfandZurueckAm).toLocaleDateString('de-DE') : ''].map(cell).join(';'));
     });
     // BOM, damit Excel die Umlaute richtig anzeigt
     download('weihnachtsfeier-zahlungen.csv', '﻿' + lines.join('\r\n'), 'text/csv;charset=utf-8');
@@ -1040,13 +1054,42 @@
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal'
       },
-      body: JSON.stringify({ pfand_art: pfandArt, pfand_betrag: pfandBetrag })
+      body: JSON.stringify(pfandArt === 'Offen'
+        ? { pfand_art: pfandArt, pfand_betrag: pfandBetrag, pfand_zurueck_am: null }
+        : { pfand_art: pfandArt, pfand_betrag: pfandBetrag })
     }).then(function(res){
       if (!res.ok) throw new Error('Fehler beim Speichern');
       render(false);
     }).catch(function(){
       alert('Status konnte nicht geändert werden. Bitte erneut versuchen.');
       select.disabled = false;
+    });
+  });
+
+  // Pfand zurückbezahlt: Zeitstempel setzen bzw. zurücknehmen
+  document.getElementById('dataBody').addEventListener('click', function(e){
+    var refundBtn = e.target.closest('.refund-btn');
+    if (!refundBtn) return;
+    var id = refundBtn.getAttribute('data-id');
+    var name = refundBtn.getAttribute('data-name');
+    var setBack = refundBtn.getAttribute('aria-pressed') !== 'true';
+    if (setBack && !confirm('Pfand von "' + name + '" als zurückbezahlt markieren?')) return;
+    refundBtn.disabled = true;
+    fetch(SUPABASE_URL + '/rest/v1/anmeldungen?id=eq.' + encodeURIComponent(id), {
+      method: 'PATCH',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ pfand_zurueck_am: setBack ? new Date().toISOString() : null })
+    }).then(function(res){
+      if (!res.ok) throw new Error('Fehler beim Speichern');
+      render(false);
+    }).catch(function(){
+      alert('Speichern fehlgeschlagen. Ist die Spalte "pfand_zurueck_am" in Supabase angelegt?');
+      refundBtn.disabled = false;
     });
   });
 

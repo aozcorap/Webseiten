@@ -19,3 +19,12 @@ Berry-Mail), Burger-Buffet. Eigenes Erscheinungsbild (Rot/Grün statt Orange).
 ## Zahlung
 Teilnehmer wählen im Formular PayPal oder Bar (Spalte `zahlungswunsch`). Bei Bar öffnet sich kein PayPal-Tab. Der Pfand-Status (Offen/Bar/PayPal) wird weiterhin im Admin gepflegt.
 Admin: Link „Admin-Login“ unten auf der Seite.
+
+### Pfand zurückbezahlt (neu)
+Im Admin pro bezahlter Zeile der Button „Als zurückbezahlt markieren“ (setzt `pfand_zurueck_am`, zum Zurücknehmen erneut klicken). Voraussetzung – einmalig im Supabase SQL-Editor (Projekt `oyvsbuynoyhawtzrutbs`) ausführen:
+
+```sql
+alter table public.anmeldungen add column if not exists pfand_zurueck_am timestamptz null;
+```
+
+Ohne diese Spalte funktioniert der Button nicht (Fehlermeldung), der restliche Admin bleibt unverändert.
