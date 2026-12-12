@@ -21,10 +21,10 @@ Teilnehmer wählen im Formular PayPal oder Bar (Spalte `zahlungswunsch`). Bei Ba
 Admin: Link „Admin-Login“ unten auf der Seite.
 
 ### Pfand zurückbezahlt (neu)
-Im Admin pro bezahlter Zeile der Button „Als zurückbezahlt markieren“ (setzt `pfand_zurueck_am`, zum Zurücknehmen erneut klicken). Voraussetzung – einmalig im Supabase SQL-Editor (Projekt `oyvsbuynoyhawtzrutbs`) ausführen:
+Im Admin pro bezahlter Zeile der Button „Als zurückbezahlt markieren“ (Flag `pfand_zurueck`, Ja/Nein, zum Zurücknehmen erneut klicken). Voraussetzung – Spalte in Supabase (Projekt `oyvsbuynoyhawtzrutbs`):
 
 ```sql
-alter table public.anmeldungen add column if not exists pfand_zurueck_am timestamptz null;
+alter table public.anmeldungen add column if not exists pfand_zurueck boolean not null default false;
 ```
 
 Ohne diese Spalte funktioniert der Button nicht (Fehlermeldung), der restliche Admin bleibt unverändert.

@@ -820,7 +820,7 @@
             pfandBezahlt: r.pfand_art !== 'Offen',
             pfandBetrag: r.pfand_betrag,
             pfandArt: r.pfand_art,
-            pfandZurueckAm: r.pfand_zurueck_am || null
+            pfandZurueck: r.pfand_zurueck === true
           };
         });
         lastLoaded = new Date();
@@ -911,11 +911,10 @@
   }
 
   function refundCell(a){
-    var done = !!a.pfandZurueckAm;
-    var datum = done ? new Date(a.pfandZurueckAm).toLocaleDateString('de-DE') : '';
+    var done = !!a.pfandZurueck;
     return '<button type="button" class="refund-btn" aria-pressed="' + (done ? 'true' : 'false') + '"'
       + ' data-id="' + esc(a.id) + '" data-name="' + esc(a.name) + '">'
-      + (done ? 'Zurückbezahlt am ' + esc(datum) + ' (rückgängig)' : 'Als zurückbezahlt markieren')
+      + (done ? 'Zurückbezahlt ✓ (rückgängig)' : 'Als zurückbezahlt markieren')
       + '</button>';
   }
 
@@ -1012,9 +1011,9 @@
 
   document.getElementById('csvBtn').addEventListener('click', function(){
     function cell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
-    var lines = [['Name', 'Personen', 'Status', 'Bezahlt per', 'Zahlungswunsch', 'Angemeldet am', 'Anmerkung', 'Notiz', 'Zurückbezahlt am'].map(cell).join(';')];
+    var lines = [['Name', 'Personen', 'Status', 'Bezahlt per', 'Zahlungswunsch', 'Angemeldet am', 'Anmerkung', 'Notiz', 'Pfand zurückbezahlt'].map(cell).join(';')];
     ANMELDUNGEN.forEach(function(a){
-      lines.push([a.name, a.personen, a.pfandBezahlt ? 'Bezahlt' : 'Offen', a.pfandBezahlt ? a.pfandArt : '', a.zahlungswunsch, a.datum, a.anmerkung, a.notiz, a.pfandZurueckAm ? new Date(a.pfandZurueckAm).toLocaleDateString('de-DE') : ''].map(cell).join(';'));
+      lines.push([a.name, a.personen, a.pfandBezahlt ? 'Bezahlt' : 'Offen', a.pfandBezahlt ? a.pfandArt : '', a.zahlungswunsch, a.datum, a.anmerkung, a.notiz, a.pfandZurueck ? 'Ja' : 'Nein'].map(cell).join(';'));
     });
     // BOM, damit Excel die Umlaute richtig anzeigt
     download('weihnachtsfeier-zahlungen.csv', '﻿' + lines.join('\r\n'), 'text/csv;charset=utf-8');
@@ -1055,7 +1054,7 @@
         'Prefer': 'return=minimal'
       },
       body: JSON.stringify(pfandArt === 'Offen'
-        ? { pfand_art: pfandArt, pfand_betrag: pfandBetrag, pfand_zurueck_am: null }
+        ? { pfand_art: pfandArt, pfand_betrag: pfandBetrag, pfand_zurueck: false }
         : { pfand_art: pfandArt, pfand_betrag: pfandBetrag })
     }).then(function(res){
       if (!res.ok) throw new Error('Fehler beim Speichern');
@@ -1083,12 +1082,12 @@
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal'
       },
-      body: JSON.stringify({ pfand_zurueck_am: setBack ? new Date().toISOString() : null })
+      body: JSON.stringify({ pfand_zurueck: setBack })
     }).then(function(res){
       if (!res.ok) throw new Error('Fehler beim Speichern');
       render(false);
     }).catch(function(){
-      alert('Speichern fehlgeschlagen. Ist die Spalte "pfand_zurueck_am" in Supabase angelegt?');
+      alert('Speichern fehlgeschlagen. Bitte erneut versuchen.');
       refundBtn.disabled = false;
     });
   });
