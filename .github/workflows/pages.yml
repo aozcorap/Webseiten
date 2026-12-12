@@ -27,8 +27,6 @@ jobs:
           cp -r boxring-wetterau.de/. _site/boxring-wetterau.de/
           mkdir -p _site/buerokollege-ai
           cp -r buerokollege-ai/. _site/buerokollege-ai/
-          mkdir -p _site/aralia-ballroom.de
-          cp -r aralia-ballroom.de/. _site/aralia-ballroom.de/
           mkdir -p _site/brw-sommerfest
           cp -r brw-sommerfest/. _site/brw-sommerfest/
           mkdir -p _site/brw-weihnachtsfeier
