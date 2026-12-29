@@ -10,7 +10,8 @@ final class Beitrag
 {
     private const BETRAEGE = [
         'erwachsene_150' => ['label' => 'Erwachsene (ab 18 Jahre)', 'betrag' => 150.0],
-        'jugendlich_75' => ['label' => 'Jugendliche (bis 18 Jahre)', 'betrag' => 75.0],
+        'jugendlich_75' => ['label' => 'Jugendliche (12 bis unter 18 Jahre)', 'betrag' => 75.0],
+        'kinder_30' => ['label' => 'Kinder (10–11 Jahre)', 'betrag' => 30.0],
     ];
 
     public static function label(string $key): ?string
@@ -32,6 +33,9 @@ final class Beitrag
     public static function ausAlter(DateTimeImmutable $geburtstag, DateTimeImmutable $stichtag): string
     {
         $alter = $stichtag->diff($geburtstag)->y;
+        if ($alter < 12) {
+            return 'kinder_30';
+        }
         return $alter < 18 ? 'jugendlich_75' : 'erwachsene_150';
     }
 

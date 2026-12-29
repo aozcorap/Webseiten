@@ -234,6 +234,16 @@ ahmet@ozcorapci.de (fest im Code) und zeigt den SMTP-Dialog
 - Google-Sheet-Freigabe eingeschränkt: Nutzer hat den Zugriff auf sich selbst
   und den Kassenwart beschränkt (kein öffentlicher Link mehr).
 
+## Kindertraining 10–11 Jahre (2026-12-29)
+Startseite, Anmeldeformular, `api/lib/Beitrag.php` und PDF: 30 € / Jahr für
+10–11, Jugendliche ab 12. Aufnahmegebühr 20 € und anteilige Berechnung gelten
+wie bisher auch für Kinder (Annahme, nicht bestätigt).
+- [ ] Kassenwart: Beitrag im Sheet wird beim 12. Geburtstag nicht automatisch
+      auf 75 € angehoben.
+- [ ] Anmeldungen unter 10 Jahren werden nicht abgewiesen (zählen als 30 €).
+- [ ] Sonntag 19:00–20:30 ist den Fortgeschrittenen zugeordnet, Di/Do
+      20:30–22:00 stehen weiter drin (beides nicht bestätigt).
+
 ## Bereits erledigt
 - [x] Senior-Webdesigner/SEO-Review der Live-Seite durchgeführt, 6 Issues
       angelegt (#50–#55) und direkt im Code gefixt:
