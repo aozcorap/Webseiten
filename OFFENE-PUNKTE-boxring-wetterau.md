@@ -242,6 +242,9 @@ wie bisher auch für Kinder (Annahme, nicht bestätigt).
       auf 75 € angehoben.
 - [x] Anmeldungen unter 10 Jahren werden nicht abgewiesen (zählen als 30 €).
       Bewusst so gelassen (Entscheidung des Nutzers, 2026-12-29).
+- [ ] Live seit 2026-12-29, ohne Testanmeldung (Entscheidung des Nutzers).
+      Bei der ersten Kinder-Anmeldung PDF (30 €, Kreuz bei "Kinder") und
+      Sheet-Eintrag kontrollieren.
 - [ ] Sonntag 19:00–20:30 ist den Fortgeschrittenen zugeordnet, Di/Do
       20:30–22:00 stehen weiter drin (beides nicht bestätigt).
 
