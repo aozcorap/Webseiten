@@ -240,7 +240,8 @@ Startseite, Anmeldeformular, `api/lib/Beitrag.php` und PDF: 30 € / Jahr für
 wie bisher auch für Kinder (Annahme, nicht bestätigt).
 - [ ] Kassenwart: Beitrag im Sheet wird beim 12. Geburtstag nicht automatisch
       auf 75 € angehoben.
-- [ ] Anmeldungen unter 10 Jahren werden nicht abgewiesen (zählen als 30 €).
+- [x] Anmeldungen unter 10 Jahren werden nicht abgewiesen (zählen als 30 €).
+      Bewusst so gelassen (Entscheidung des Nutzers, 2026-12-29).
 - [ ] Sonntag 19:00–20:30 ist den Fortgeschrittenen zugeordnet, Di/Do
       20:30–22:00 stehen weiter drin (beides nicht bestätigt).
 
