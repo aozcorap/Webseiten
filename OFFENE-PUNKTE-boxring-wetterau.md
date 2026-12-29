@@ -1,4 +1,4 @@
-# Offene Punkte – Boxring Wetterau SEO/AEO (Stand 2026-07-31, Ende Session)
+# Offene Punkte – Boxring Wetterau (Stand 2026-12-29)
 
 ## Offen
 - [ ] Echte PageSpeed-Insights-Analyse (Mobile + Desktop) noch nicht möglich:
@@ -233,6 +233,20 @@ ahmet@ozcorapci.de (fest im Code) und zeigt den SMTP-Dialog
   automatisch per SEPA-Lastschrift eingezogen".
 - Google-Sheet-Freigabe eingeschränkt: Nutzer hat den Zugriff auf sich selbst
   und den Kassenwart beschränkt (kein öffentlicher Link mehr).
+
+## Kindertraining 10–11 Jahre (2026-12-29)
+Startseite, Anmeldeformular, `api/lib/Beitrag.php` und PDF: 30 € / Jahr für
+10–11, Jugendliche ab 12. Aufnahmegebühr 20 € und anteilige Berechnung gelten
+wie bisher auch für Kinder (Annahme, nicht bestätigt).
+- [ ] Kassenwart: Beitrag im Sheet wird beim 12. Geburtstag nicht automatisch
+      auf 75 € angehoben.
+- [x] Anmeldungen unter 10 Jahren werden nicht abgewiesen (zählen als 30 €).
+      Bewusst so gelassen (Entscheidung des Nutzers, 2026-12-29).
+- [ ] Live seit 2026-12-29, ohne Testanmeldung (Entscheidung des Nutzers).
+      Bei der ersten Kinder-Anmeldung PDF (30 €, Kreuz bei "Kinder") und
+      Sheet-Eintrag kontrollieren.
+- [ ] Sonntag 19:00–20:30 ist den Fortgeschrittenen zugeordnet, Di/Do
+      20:30–22:00 stehen weiter drin (beides nicht bestätigt).
 
 ## Bereits erledigt
 - [x] Senior-Webdesigner/SEO-Review der Live-Seite durchgeführt, 6 Issues

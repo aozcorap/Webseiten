@@ -155,7 +155,7 @@
     "longitude": 8.7561
   },
   "telephone": "+49-173-2609937",
-  "priceRange": "75€–150€ / Jahr",
+  "priceRange": "30€–150€ / Jahr",
   "sameAs": [
     "https://www.instagram.com/boxringwetterau"
   ],
@@ -177,7 +177,9 @@
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "19:00", "closes": "20:30", "description": "Anfänger" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "19:00", "closes": "20:30", "description": "Anfänger" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "20:00", "closes": "22:00", "description": "Fortgeschrittene" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "20:00", "closes": "22:00", "description": "Fortgeschrittene, Sparringstag" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "18:00", "closes": "19:00", "description": "Kinder (10–11 Jahre)" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "19:00", "closes": "20:30" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "20:30", "closes": "22:00", "description": "Fortgeschrittene" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "20:30", "closes": "22:00", "description": "Fortgeschrittene" }
   ]
@@ -201,17 +203,17 @@
     {
       "@type": "Question",
       "name": "Ab welchem Alter kann man beim Boxring Wetterau trainieren?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Training ist ab 12 Jahren möglich, in getrennten Gruppen für Anfänger und Fortgeschrittene." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Training ist ab 10 Jahren möglich, in getrennten Gruppen für Kinder, Anfänger und Fortgeschrittene." }
     },
     {
       "@type": "Question",
       "name": "Was kostet die Mitgliedschaft beim Boxring Wetterau?",
-      "acceptedAnswer": { "@type": "Answer", "text": "75 € pro Jahr für 12- bis 18-Jährige und 150 € pro Jahr ab 18 Jahren, jeweils ohne versteckte Kosten." }
+      "acceptedAnswer": { "@type": "Answer", "text": "30 € pro Jahr für 10- bis 11-Jährige, 75 € pro Jahr für 12- bis 18-Jährige und 150 € pro Jahr ab 18 Jahren, jeweils ohne versteckte Kosten." }
     },
     {
       "@type": "Question",
       "name": "Wann finden die Trainingseinheiten statt?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Anfänger trainieren dienstags und donnerstags von 19:00 bis 20:30 Uhr. Fortgeschrittene trainieren montags 20:00–22:00 Uhr sowie dienstags und donnerstags 20:30–22:00 Uhr." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Anfänger trainieren dienstags und donnerstags von 19:00 bis 20:30 Uhr. Kinder (10–11 Jahre) trainieren donnerstags von 18:00 bis 19:00 Uhr. Fortgeschrittene trainieren montags 20:00–22:00 Uhr (Sparringstag), dienstags und donnerstags 20:30–22:00 Uhr sowie sonntags 19:00–20:30 Uhr." }
     }
   ]
 }
@@ -262,7 +264,7 @@
       Boxen für jede*n,<br>in <span style="color:#e8394f;">jedem Alter.</span>
     </h1>
     <p style="font-size:19px;line-height:1.6;color:#c4bdb5;max-width:560px;margin:0 0 40px;">
-      Egal ob Anfänger oder Wettkampfsportler, ab 12 Jahren findest du bei uns dein Training. Fitnessboxen, Technik und echter Vereinszusammenhalt seit über 40 Jahren.
+      Egal ob Anfänger oder Wettkampfsportler, ab 10 Jahren findest du bei uns dein Training. Fitnessboxen, Technik und echter Vereinszusammenhalt seit über 40 Jahren.
     </p>
     <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
       <div style="background:rgba(232,57,79,0.12);border:1px solid rgba(232,57,79,0.35);color:#f2ede8;padding:16px 28px;border-radius:16px;font-size:15px;line-height:1.5;max-width:420px;">
@@ -309,8 +311,8 @@
   <section id="training" style="padding:100px 48px;background:#161514;">
     <div style="max-width:1200px;margin:0 auto;">
       <div style="font-family:'Anton',sans-serif;font-size:52px;color:#e8394f;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:16px;">Trainingsplan</div>
-      <h2 style="font-family:'Anton',sans-serif;font-size:34px;text-transform:uppercase;margin:0 0 56px;max-width:600px;">Zwei Level, fünf Termine.</h2>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+      <h2 style="font-family:'Anton',sans-serif;font-size:34px;text-transform:uppercase;margin:0 0 56px;max-width:600px;">Drei Gruppen, sieben Termine.</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
         <sc-for list="{{ trainingGroups }}" as="g" hint-placeholder-count="3">
           <div style="background:#1c1b19;border-radius:20px;padding:32px;border:1px solid rgba(242,237,232,0.06);">
             <div style="color:#e8394f;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">{{ g.tag }}</div>
@@ -439,15 +441,17 @@
   <noscript>
     <div style="background:#111110;color:#f2ede8;font-family:sans-serif;max-width:800px;margin:0 auto;padding:40px 24px;line-height:1.6;">
       <h2>Boxring Wetterau 1983 e.V. – Amateur- und Fitnessboxen in Friedberg</h2>
-      <p>Seit 1983 bilden wir Anfänger und Fortgeschrittene ab 12 Jahren aus. Mitglied im HABV – Hessischer Amateur-Boxverband e.V.</p>
+      <p>Seit 1983 bilden wir Anfänger und Fortgeschrittene ab 10 Jahren aus. Mitglied im HABV – Hessischer Amateur-Boxverband e.V.</p>
       <h3>Trainingszeiten</h3>
       <ul>
+        <li>Kinder (10–11 Jahre): Donnerstag 18:00–19:00 Uhr</li>
         <li>Anfänger: Dienstag 19:00–20:30 Uhr, Donnerstag 19:00–20:30 Uhr</li>
-        <li>Fortgeschrittene: Montag 20:00–22:00 Uhr, Dienstag 20:30–22:00 Uhr, Donnerstag 20:30–22:00 Uhr</li>
+        <li>Fortgeschrittene: Montag 20:00–22:00 Uhr (Sparringstag), Dienstag 20:30–22:00 Uhr, Donnerstag 20:30–22:00 Uhr, Sonntag 19:00–20:30 Uhr</li>
         <li>Probetraining: 3–4 Wochen kostenlos, keine Anmeldung nötig, einfach vorbeikommen</li>
       </ul>
       <h3>Mitgliedsbeiträge</h3>
       <ul>
+        <li>10–11 Jahre: 30 € / Jahr</li>
         <li>12–18 Jahre: 75 € / Jahr</li>
         <li>Ab 18 Jahren: 150 € / Jahr</li>
       </ul>
@@ -478,15 +482,15 @@
         </div>
         <div style="background:#191817;border-radius:16px;padding:24px 28px;border:1px solid rgba(242,237,232,0.06);">
           <h3 style="font-size:17px;margin:0 0 8px;">Ab welchem Alter kann man beim Boxring Wetterau trainieren?</h3>
-          <p style="font-size:15px;color:#c4bdb5;margin:0;">Training ist ab 12 Jahren möglich, in getrennten Gruppen für Anfänger und Fortgeschrittene.</p>
+          <p style="font-size:15px;color:#c4bdb5;margin:0;">Training ist ab 10 Jahren möglich, in getrennten Gruppen für Kinder, Anfänger und Fortgeschrittene.</p>
         </div>
         <div style="background:#191817;border-radius:16px;padding:24px 28px;border:1px solid rgba(242,237,232,0.06);">
           <h3 style="font-size:17px;margin:0 0 8px;">Was kostet die Mitgliedschaft beim Boxring Wetterau?</h3>
-          <p style="font-size:15px;color:#c4bdb5;margin:0;">75 € pro Jahr für 12- bis 18-Jährige und 150 € pro Jahr ab 18 Jahren, jeweils ohne versteckte Kosten.</p>
+          <p style="font-size:15px;color:#c4bdb5;margin:0;">30 € pro Jahr für 10- bis 11-Jährige, 75 € pro Jahr für 12- bis 18-Jährige und 150 € pro Jahr ab 18 Jahren, jeweils ohne versteckte Kosten.</p>
         </div>
         <div style="background:#191817;border-radius:16px;padding:24px 28px;border:1px solid rgba(242,237,232,0.06);">
           <h3 style="font-size:17px;margin:0 0 8px;">Wann finden die Trainingseinheiten statt?</h3>
-          <p style="font-size:15px;color:#c4bdb5;margin:0;">Anfänger trainieren dienstags und donnerstags von 19:00 bis 20:30 Uhr. Fortgeschrittene trainieren montags 20:00–22:00 Uhr sowie dienstags und donnerstags 20:30–22:00 Uhr.</p>
+          <p style="font-size:15px;color:#c4bdb5;margin:0;">Anfänger trainieren dienstags und donnerstags von 19:00 bis 20:30 Uhr. Kinder (10–11 Jahre) trainieren donnerstags von 18:00 bis 19:00 Uhr. Fortgeschrittene trainieren montags 20:00–22:00 Uhr (Sparringstag), dienstags und donnerstags 20:30–22:00 Uhr sowie sonntags 19:00–20:30 Uhr.</p>
         </div>
       </div>
     </div>
@@ -509,8 +513,8 @@ class Component extends DCLogic {
     return {
       stats: [
         { num: '1983', label: 'Gegründet' },
-        { num: '12–88', label: 'Jahre willkommen' },
-        { num: '5×', label: 'Training / Woche' },
+        { num: '10–88', label: 'Jahre willkommen' },
+        { num: '7×', label: 'Training / Woche' },
       ],
       aboutPoints: [
         { title: 'Training für alle Level', body: 'Getrennte Gruppen für Anfänger und Fortgeschrittene, betreut von erfahrenen Trainern.' },
@@ -518,10 +522,12 @@ class Component extends DCLogic {
       ],
       trainingGroups: [
         { tag: 'Einstieg', title: 'Anfänger', desc: 'Grundlagen, Technik, Kondition', times: [{day:'Dienstag',time:'19:00–20:30'},{day:'Donnerstag',time:'19:00–20:30'}] },
-        { tag: 'Leistung', title: 'Fortgeschrittene', desc: 'Sparring, Wettkampfvorbereitung', times: [{day:'Montag',time:'20:00–22:00'},{day:'Dienstag',time:'20:30–22:00'},{day:'Donnerstag',time:'20:30–22:00'}] },
+        { tag: 'Nachwuchs', title: 'Kinder', desc: '10–11 Jahre', times: [{day:'Donnerstag',time:'18:00–19:00'}] },
+        { tag: 'Leistung', title: 'Fortgeschrittene', desc: 'Sparring, Wettkampfvorbereitung', times: [{day:'Montag (Sparring)',time:'20:00–22:00'},{day:'Dienstag',time:'20:30–22:00'},{day:'Donnerstag',time:'20:30–22:00'},{day:'Sonntag',time:'19:00–20:30'}] },
         { tag: 'Für alle', title: 'Probetraining', desc: '3–4 Wochen kostenlos schnuppern', times: [{day:'Dienstags & Donnerstags',time:'19:00 Uhr'},{day:'Ausrüstung',time:'wird gestellt'}] },
       ],
       pricing: [
+        { age: '10–11 Jahre', price: '30 € / Jahr', desc: 'Kindertraining.' },
         { age: '12–18 Jahre', price: '75 € / Jahr', desc: 'Aufbau- und Leistungsgruppen für Jugendliche.' },
         { age: 'Ab 18 Jahren', price: '150 € / Jahr', desc: 'Aufbau- und Leistungsgruppen für Erwachsene.' },
       ],

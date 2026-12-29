@@ -359,9 +359,12 @@
     }
     clearFieldError(geburtstagInput);
     var alter = alterAmStichtag(geburtstagInput.value, stichtag);
-    if(alter < 18){
+    if(alter < 12){
+      beitragInput.value = "kinder_30";
+      beitragText.textContent = "Kinder (10–11 Jahre): 30,- € / Jahr.";
+    } else if(alter < 18){
       beitragInput.value = "jugendlich_75";
-      beitragText.textContent = "Jugendliche (bis 18 Jahre): 75,- € / Jahr.";
+      beitragText.textContent = "Jugendliche (12 bis unter 18 Jahre): 75,- € / Jahr.";
     } else {
       beitragInput.value = "erwachsene_150";
       beitragText.textContent = "Erwachsene (ab 18 Jahre): 150,- € / Jahr.";

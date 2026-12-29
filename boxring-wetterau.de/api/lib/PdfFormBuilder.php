@@ -105,11 +105,27 @@ final class PdfFormBuilder
         // Kuendigungsbedingungen gelesen ist im Online-Formular Pflicht -> immer angehakt.
         self::checkbox($pdf, 466.1, 374.6, 475.9, 384.5);
 
+        // Die Vorlage kennt nur Erwachsene und Jugendliche - die Kinder-Zeile
+        // wird deshalb in gleicher Spalte darueber gedruckt.
+        $pdf->SetTextColor(20, 20, 20);
+        $pdf->SetFont('Helvetica', 'B', 10);
+        $pdf->SetXY(321.5, 442.0);
+        $pdf->Cell(100, 10, self::t('Kinder:'), 0, 0, 'L');
+        $pdf->SetFont('Helvetica', '', 10);
+        $pdf->SetXY(421.5, 442.0);
+        $pdf->Cell(60, 10, self::t('30,- Euro'), 0, 0, 'L');
+        $pdf->SetXY(321.5, 453.0);
+        $pdf->Cell(100, 10, self::t('(10-11 Jahre)'), 0, 0, 'L');
+        $pdf->SetLineWidth(0.6);
+        $pdf->Rect(487.7, 442.0, 9.8, 9.9);
+
         $beitragKey = (string) ($data['beitrag'] ?? '');
         if ($beitragKey === 'erwachsene_150') {
             self::checkbox($pdf, 268.3, 465.8, 278.2, 475.7); // Aktive
         } elseif ($beitragKey === 'jugendlich_75') {
             self::checkbox($pdf, 487.7, 465.8, 497.5, 475.7); // Jugendliche
+        } elseif ($beitragKey === 'kinder_30') {
+            self::checkbox($pdf, 487.7, 442.0, 497.5, 451.9); // Kinder
         }
         if (isset($data['anteiliger_beitrag']) && $data['anteiliger_beitrag'] !== null) {
             $pdf->SetFont('Helvetica', 'B', 9);
