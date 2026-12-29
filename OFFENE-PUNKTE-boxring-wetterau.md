@@ -173,11 +173,7 @@ ahmet@ozcorapci.de (fest im Code) und zeigt den SMTP-Dialog
       Abrechnungsmail in seinem Postfach liegt (`Kassenwart@` ist ein
       eigenes Postfach, keine Weiterleitung). Beim Nutzer kam sie über
       Kontakt@ an.
-- [ ] Erste Oktober-Abrechnung (ab 01.11.2026) ist ungetestet im Betrieb:
-      erstmals Rollen-Sätze und erstmals Ahmets PDF-Rechnung auf dem Server
-      (`RechnungBuilder` lief live noch nie; technisch mit Testdaten erzeugt,
-      Layout nicht geprüft). Zur ersten Abrechnung jemanden bereitstehen
-      lassen.
+- [x] Erste Oktober-Abrechnung (ab 01.11.2026) lief (laut Nutzer, 2026-12-29).
 - [x] Joshua: September (9,5 Std., 190 €) abgerechnet (laut Nutzer, 2026-10-16).
 - Ältere Monate (Ahmet 08/09, Mansur 08) liefen ohne Fehler; kein erneuter
   Versand nötig (Nutzer bestätigt: Probleme nur im September).
