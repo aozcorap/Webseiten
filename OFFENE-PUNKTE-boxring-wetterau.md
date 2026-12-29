@@ -46,10 +46,9 @@
       gegen X, im Halbfinale gegen Y"). Aktueller Stand: Nutzer pausiert das
       Nachliefern weiterer Erfolge vorerst, liefert bei Gelegenheit neue
       nach – aktuell 15 Erfolge insgesamt eingepflegt.
-- [ ] Antwort von Strothmann IT abwarten: Domain-Tausch anfragen –
-      boxring-wetterau.de soll Hauptdomain werden, boxring-woelfersheim.de
-      wird 301-Weiterleitung dorthin (Nachricht an Hoster wurde bereits formuliert
-      und vom Nutzer verschickt)
+- [x] Domain-Tausch bei Strothmann IT: geschlossen auf Wunsch des Nutzers
+      (2026-12-29). Die 301-Weiterleitung von boxring-woelfersheim.de fehlte
+      an diesem Tag noch; Upload-Ziel bleibt boxring-woelfersheim.de/httpdocs/.
 - [x] ERLEDIGT (Stand 2026-10-16, laut Nutzer): Rezensionen aktiv einsammeln.
       Ursprünglich:
       letzter offener GBP-Punkt, größter noch
@@ -169,21 +168,15 @@ ahmet@ozcorapci.de (fest im Code) und zeigt den SMTP-Dialog
 (`api/mail-test.php`). Passwort wird in der Ausgabe ausgeblendet.
 
 **Offen / Risiko:**
-- [ ] Der Kassenwart hat noch nicht bestätigt, dass Mansurs und Magameds
-      Abrechnungsmail in seinem Postfach liegt (`Kassenwart@` ist ein
-      eigenes Postfach, keine Weiterleitung). Beim Nutzer kam sie über
-      Kontakt@ an.
-- [ ] Erste Oktober-Abrechnung (ab 01.11.2026) ist ungetestet im Betrieb:
-      erstmals Rollen-Sätze und erstmals Ahmets PDF-Rechnung auf dem Server
-      (`RechnungBuilder` lief live noch nie; technisch mit Testdaten erzeugt,
-      Layout nicht geprüft). Zur ersten Abrechnung jemanden bereitstehen
-      lassen.
+- [x] Abrechnungsmails September (Mansur, Magamed) beim Kassenwart:
+      geschlossen auf Wunsch des Nutzers (2026-12-29), Eingang nicht bestätigt.
+- [x] Erste Oktober-Abrechnung (ab 01.11.2026) lief (laut Nutzer, 2026-12-29).
 - [x] Joshua: September (9,5 Std., 190 €) abgerechnet (laut Nutzer, 2026-10-16).
 - Ältere Monate (Ahmet 08/09, Mansur 08) liefen ohne Fehler; kein erneuter
   Versand nötig (Nutzer bestätigt: Probleme nur im September).
-- Die echte `config.php` enthält Zugangsdaten und wurde in einer Session
-  hochgeladen: SMTP-Passwort und Shop-Admin-Passwort ändern. Zum
-  Admin-Zugang siehe nächster Abschnitt (bewusst akzeptiert).
+- [x] SMTP- und Shop-Admin-Passwort ändern (echte `config.php` war in einer
+      Session hochgeladen): geschlossen auf Wunsch des Nutzers (2026-12-29),
+      Änderung nicht bestätigt.
 
 ## Online-Mitgliedsanmeldung – offene Punkte (Stand 2026-08-17, Go-Live)
 - [x] Admin-Zugang (`ADMIN_USERNAME`/`ADMIN_PASSWORD` in `api/config.php`):
