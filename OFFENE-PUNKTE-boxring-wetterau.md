@@ -1,4 +1,4 @@
-# Offene Punkte – Boxring Wetterau SEO/AEO (Stand 2026-07-31, Ende Session)
+# Offene Punkte – Boxring Wetterau (Stand 2026-12-29)
 
 ## Offen
 - [ ] Echte PageSpeed-Insights-Analyse (Mobile + Desktop) noch nicht möglich:
